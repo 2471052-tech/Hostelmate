@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HostelMate — Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand small">
+      <span class="brand-emoji">🏠</span>
+      <h1>Hostel<span class="brand-accent">Mate</span></h1>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+      <button class="nav-btn" data-view="expenses">🧾 Expenses</button>
+      <button class="nav-btn" data-view="budget">💰 Budget</button>
+      <button class="nav-btn" data-view="savings">🎯 Savings Goal</button>
+      <button class="nav-btn" data-view="reports">📈 Reports</button>
+      <button class="nav-btn" data-view="profile">👤 Profile</button>
+    </nav>
+
+    <button id="logoutBtn" class="nav-btn logout">🚪 Logout</button>
+  </aside>
+
+  <header class="topbar">
+    <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
+    <span class="topbar-title">Hostel<span class="brand-accent">Mate</span></span>
+  </header>
+  <main class="main-content">
+
+    <section id="view-dashboard" class="view active">
+      <h2 id="welcomeMsg">Welcome!</h2>
+      <p class="subheading">Here's your snapshot for this month.</p>
+
+      <div class="card-grid">
+        <div class="stat-card blue">
+          <span class="stat-label">This Month's Spending</span>
+          <span class="stat-value" id="statSpending">₹0</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-label">Savings</span>
+          <span class="stat-value" id="statSavings">₹0</span>
+        </div>
+        <div class="stat-card orange">
+          <span class="stat-label">Remaining Balance</span>
+          <span class="stat-value" id="statRemaining">₹0</span>
+        </div>
+        <div class="stat-card lightblue">
+          <span class="stat-label">Monthly Budget</span>
+          <span class="stat-value" id="statBudget">₹0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>💡 Performance Summary</h3>
+        <ul id="performanceList" class="performance-list"></ul>
+      </div>
+
+      <div class="chart-grid">
+        <div class="panel">
+          <h3>Spending by Category</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Spending This Month</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-expenses" class="view">
+      <h2>Expenses</h2>
+      <p class="subheading">Add, edit, or remove your daily expenses.</p>
+
+      <div class="panel">
+        <h3 id="expenseFormTitle">➕ Add Expense</h3>
+        <form id="expenseForm" class="expense-form">
+          <input type="hidden" id="expenseId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expenseAmount">Amount (₹)</label>
+              <input type="number" id="expenseAmount" min="1" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="expenseCategory">Category</label>
+              <select id="expenseCategory" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expenseDate">Date</label>
+              <input type="date" id="expenseDate" required />
+            </div>
+            <div class="form-group">
+              <label for="expenseNotes">Notes</label>
+              <input type="text" id="expenseNotes" placeholder="e.g. Dinner with friends" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="expenseSubmitBtn">Add Expense</button>
+            <button type="button" class="btn-secondary" id="expenseCancelBtn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>All Expenses</h3>
+        <div class="table-wrap">
+          <table class="expense-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+          <p id="noExpensesMsg" class="empty-msg" style="display:none;">No expenses yet. Add your first one above! 🎉</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-budget" class="view">
+      <h2>Monthly Budget</h2>
+      <p class="subheading">Set your budget and see how you're tracking.</p>
+
+      <div class="panel">
+        <form id="budgetForm" class="budget-form">
+          <label for="budgetInput">Monthly Budget (₹)</label>
+          <div class="budget-input-row">
+            <input type="number" id="budgetInput" min="0" step="1" required />
+            <button type="submit" class="btn-primary">Save Budget</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-grid">
+        <div class="stat-card blue">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value" id="budgetSpent">₹0</span>
+        </div>
+        <div class="stat-card orange">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-value" id="budgetRemaining">₹0</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-label">Savings</span>
+          <span class="stat-value" id="budgetSavings">₹0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Budget Used</h3>
+        <div class="progress-outer">
+          <div class="progress-inner" id="budgetProgressBar">0%</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-savings" class="view">
+      <h2>Savings Goal</h2>
+      <p class="subheading">Set one goal and track your progress toward it.</p>
+
+      <div class="panel">
+        <form id="savingsForm" class="savings-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="goalName">Goal Name</label>
+              <input type="text" id="goalName" placeholder="e.g. Buy Headphones" required />
+            </div>
+            <div class="form-group">
+              <label for="goalTarget">Target Amount (₹)</label>
+              <input type="number" id="goalTarget" min="1" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="goalCurrent">Current Savings (₹)</label>
+              <input type="number" id="goalCurrent" min="0" step="1" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Save Goal</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 id="goalDisplayName">🎯 Your Goal</h3>
+        <div class="progress-outer big">
+          <div class="progress-inner green-fill" id="goalProgressBar">0%</div>
+        </div>
+        <p id="goalAmountsText" class="subheading"></p>
+      </div>
+    </section>
+
+    <section id="view-reports" class="view">
+      <h2>Reports</h2>
+      <p class="subheading">A quick summary of your month.</p>
+
+      <div class="card-grid">
+        <div class="stat-card blue">
+          <span class="stat-label">Total Expenses</span>
+          <span class="stat-value" id="reportTotalExpenses">₹0</span>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-label">Total Savings</span>
+          <span class="stat-value" id="reportTotalSavings">₹0</span>
+        </div>
+        <div class="stat-card orange">
+          <span class="stat-label">Highest Spending Category</span>
+          <span class="stat-value" id="reportTopCategory">—</span>
+        </div>
+        <div class="stat-card lightblue">
+          <span class="stat-label">Remaining Budget</span>
+          <span class="stat-value" id="reportRemaining">₹0</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <h2>Profile</h2>
+      <p class="subheading">Your student details. Edit and save anytime — it's stored right here in your account.</p>
+
+      <div class="panel profile-panel">
+        <form id="profileForm" class="budget-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profileNameInput">Student Name</label>
+              <input type="text" id="profileNameInput" required />
+            </div>
+            <div class="form-group">
+              <label for="profileHostelInput">Hostel Name</label>
+              <input type="text" id="profileHostelInput" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profileRoomInput">Room Number</label>
+              <input type="text" id="profileRoomInput" required />
+            </div>
+            <div class="form-group">
+              <label for="profileIdInput">Student ID</label>
+              <input type="text" id="profileIdInput" required />
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <span class="profile-label">Monthly Budget</span>
+            <span id="profileBudget" class="profile-value"></span>
+          </div>
+          <p class="empty-msg" style="text-align:left; padding: 4px 0 0;">Want to change your budget? Update it on the <strong>Budget</strong> page.</p>
+
+          <button type="submit" class="btn-primary" style="width:auto; padding:11px 22px; margin-top:10px;">💾 Save Profile</button>
+          <p id="profileSavedMsg" class="saved-text"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

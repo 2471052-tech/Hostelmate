@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HostelMate — Login</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-body">
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-emoji">🏠</span>
+        <h1>Hostel<span class="brand-accent">Mate</span></h1>
+      </div>
+      <p class="tagline">Track your expenses. Save smarter. Stay on budget.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+        <button type="button" id="tabSignup" class="auth-tab">Sign Up</button>
+      </div>
+
+      <!-- ---------- LOGIN ---------- -->
+      <form id="loginForm" class="auth-form active" autocomplete="off">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required />
+
+        <button type="submit" class="btn-primary">Login</button>
+        <p id="loginError" class="error-text"></p>
+      </form>
+
+      <!-- ---------- SIGN UP ---------- -->
+      <form id="signupForm" class="auth-form" autocomplete="off">
+        <label for="suName">Full Name</label>
+        <input type="text" id="suName" placeholder="e.g. Aarav Sharma" required />
+
+        <div class="input-pair">
+          <div>
+            <label for="suUsername">Username</label>
+            <input type="text" id="suUsername" placeholder="Choose a username" required />
+          </div>
+          <div>
+            <label for="suStudentId">Student ID <span class="optional-tag">(optional)</span></label>
+            <input type="text" id="suStudentId" placeholder="Auto-generated if blank" />
+          </div>
+        </div>
+
+        <div class="input-pair">
+          <div>
+            <label for="suPassword">Password</label>
+            <input type="password" id="suPassword" placeholder="At least 4 characters" required />
+          </div>
+          <div>
+            <label for="suConfirmPassword">Confirm Password</label>
+            <input type="password" id="suConfirmPassword" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <div class="input-pair">
+          <div>
+            <label for="suHostel">Hostel Name</label>
+            <input type="text" id="suHostel" placeholder="e.g. Ganga Hostel" required />
+          </div>
+          <div>
+            <label for="suRoom">Room Number</label>
+            <input type="text" id="suRoom" placeholder="e.g. B-104" required />
+          </div>
+        </div>
+
+        <label for="suBudget">Monthly Budget (₹)</label>
+        <input type="number" id="suBudget" min="1" placeholder="e.g. 6000" required />
+
+        <button type="submit" class="btn-primary">Create Account</button>
+        <p id="signupError" class="error-text"></p>
+      </form>
+
+      <div class="demo-hint">
+        <strong>New here?</strong> Use the <strong>Sign Up</strong> tab to create your
+        own account — your details are saved right in this browser.<br />
+        Prefer a quick look first? Try demo account <code>student01</code> /
+        <code>pass01</code> on the Login tab.
+      </div>
+    </div>
+
+    <p class="footer-note">HostelMate · College Mini Project · Frontend Only (HTML/CSS/JS)</p>
+  </div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
